@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - GET/SET O Sétimo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ET7NLV1GZV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-ET7NLV1GZV');
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin: 0 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.15);
+            color: white !important;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            padding: 0.75rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .form-switch .form-check-input {
+            width: 3rem;
+            height: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .preview-box {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .current-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 0.5rem;
+        }
+
+        .alert {
+            border: none;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-bookmark"></i>
+                GET/SET O Sétimo
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('contato') }}">
+                            <i class="fas fa-envelope"></i> Contato
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin') }}">
+                            <i class="fas fa-cog"></i> Admin
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('configuracoes') }}">
+                            <i class="fas fa-sliders-h"></i> Configurações
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-sliders-h me-2"></i>Configurações do Site</h1>
+            <p class="mb-0">Personalize a aparência da página inicial</p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <!-- Mensagens Flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Formulário de Configurações -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-paint-brush me-2"></i>Hero Section (Topo da Página)
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="{{ url_for('configuracoes') }}" method="POST" enctype="multipart/form-data">
+                            <input type="hidden" name="hero_imagem_atual" value="{{ config[5] if config[5] else '' }}">
+                            <input type="hidden" name="hero_video_upload_atual" value="{{ config[10] if config[10] else '' }}">
+
+                            <!-- Ativar/Desativar Hero -->
+                            <div class="mb-4">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="hero_ativo" name="hero_ativo"
+                                           {{ 'checked' if config[1] == 1 else '' }}>
+                                    <label class="form-check-label" for="hero_ativo">
+                                        <strong>Mostrar Hero Section</strong>
+                                        <small class="d-block text-muted">Desative para mostrar os posts diretamente</small>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Mostrar/Ocultar Textos -->
+                            <div class="mb-4">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="hero_mostrar_textos" name="hero_mostrar_textos"
+                                           {{ 'checked' if config[7] == 1 else '' }}>
+                                    <label class="form-check-label" for="hero_mostrar_textos">
+                                        <strong>Mostrar Título e Subtítulo</strong>
+                                        <small class="d-block text-muted">Desative para exibir apenas vídeo/imagem sem textos</small>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Textos -->
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="hero_titulo" class="form-label">
+                                        <i class="fas fa-heading me-2"></i>Título Principal
+                                    </label>
+                                    <input type="text" class="form-control" id="hero_titulo" name="hero_titulo"
+                                           value="{{ config[2] }}" placeholder="Bem-vindo ao nosso blog">
+                                </div>
+
+                                <div class="col-md-12 mb-4">
+                                    <label for="hero_subtitulo" class="form-label">
+                                        <i class="fas fa-text-height me-2"></i>Subtítulo
+                                    </label>
+                                    <input type="text" class="form-control" id="hero_subtitulo" name="hero_subtitulo"
+                                           value="{{ config[3] }}" placeholder="Histórias, ideias e reflexões">
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Tipo de Hero -->
+                            <div class="mb-4">
+                                <label for="hero_tipo" class="form-label">
+                                    <i class="fas fa-image me-2"></i>Tipo de Fundo
+                                </label>
+                                <select class="form-select" id="hero_tipo" name="hero_tipo" onchange="toggleHeroOptions()">
+                                    <option value="padrao" {{ 'selected' if config[4] == 'padrao' else '' }}>Gradiente Padrão</option>
+                                    <option value="imagem" {{ 'selected' if config[4] == 'imagem' else '' }}>Imagem Customizada</option>
+                                    <option value="video" {{ 'selected' if config[4] == 'video' else '' }}>Vídeo do YouTube (Loop)</option>
+                                </select>
+                            </div>
+
+                            <!-- Upload de Imagem -->
+                            <div id="imagem-option" style="display: none;">
+                                <div class="mb-4">
+                                    <label for="hero_imagem" class="form-label">
+                                        <i class="fas fa-upload me-2"></i>Upload de Imagem
+                                    </label>
+
+                                    {% if config[5] %}
+                                    <div class="preview-box mb-3">
+                                        <p class="mb-2"><strong>Imagem atual:</strong></p>
+                                        <img src="{{ url_for('static', filename='uploads/' + config[5]) }}"
+                                             class="current-image" alt="Hero Image">
+                                    </div>
+                                    {% endif %}
+
+                                    <input type="file" class="form-control" id="hero_imagem" name="hero_imagem" accept="image/*">
+                                    <small class="text-muted">Recomendado: 1920x600px (formato widescreen)</small>
+                                </div>
+                            </div>
+
+                            <!-- Link de Vídeo -->
+                            <div id="video-option" style="display: none;">
+                                <div class="mb-3">
+                                    <label for="hero_video_tipo" class="form-label">
+                                        <i class="fas fa-video me-2"></i>Fonte do Vídeo
+                                    </label>
+                                    <select class="form-select" id="hero_video_tipo" name="hero_video_tipo" onchange="toggleVideoSource()">
+                                        <option value="youtube" {{ 'selected' if config[8] == 'youtube' else '' }}>YouTube</option>
+                                        <option value="direto" {{ 'selected' if config[8] == 'direto' else '' }}>Link Direto (MP4/WebM) - Pixabay, Pexels</option>
+                                        <option value="upload" {{ 'selected' if config[8] == 'upload' else '' }}>Upload de Vídeo</option>
+                                    </select>
+                                </div>
+
+                                <!-- YouTube -->
+                                <div id="youtube-source" style="display: none;">
+                                    <div class="mb-4">
+                                        <label for="hero_video_url" class="form-label">
+                                            <i class="fab fa-youtube me-2"></i>Link do YouTube
+                                        </label>
+                                        <input type="text" class="form-control" id="hero_video_url" name="hero_video_url"
+                                               value="{{ config[6] if config[6] else '' }}"
+                                               placeholder="https://www.youtube.com/watch?v=...">
+                                        <small class="text-muted">O vídeo será reproduzido em loop como fundo</small>
+                                    </div>
+                                </div>
+
+                                <!-- Link Direto -->
+                                <div id="direto-source" style="display: none;">
+                                    <div class="mb-4">
+                                        <label for="hero_video_direto" class="form-label">
+                                            <i class="fas fa-link me-2"></i>Link Direto do Vídeo (MP4/WebM)
+                                        </label>
+                                        <input type="text" class="form-control" id="hero_video_direto" name="hero_video_direto"
+                                               value="{{ config[9] if config[9] else '' }}"
+                                               placeholder="https://pixabay.com/videos/download/video-12345_source.mp4">
+                                        <small class="text-muted">Cole o link direto do arquivo MP4 ou WebM (Pixabay, Pexels, etc)</small>
+                                    </div>
+
+                                    <div class="info-box">
+                                        <i class="fas fa-lightbulb me-2"></i>
+                                        <strong>Como pegar o link:</strong><br>
+                                        <small>
+                                        • Pixabay: Clique em "Download gratuito" → Botão direito → "Copiar endereço do link"<br>
+                                        • Pexels: Clique em "Download" → Botão direito → "Copiar endereço do link"
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- Upload -->
+                                <div id="upload-source" style="display: none;">
+                                    <div class="mb-4">
+                                        <label for="hero_video_upload" class="form-label">
+                                            <i class="fas fa-upload me-2"></i>Upload de Vídeo
+                                        </label>
+
+                                        {% if config[10] %}
+                                        <div class="alert alert-info mb-3">
+                                            <i class="fas fa-check-circle me-2"></i>
+                                            <strong>Vídeo atual:</strong> {{ config[10] }}
+                                        </div>
+                                        {% endif %}
+
+                                        <input type="file" class="form-control" id="hero_video_upload" name="hero_video_upload"
+                                               accept="video/mp4,video/webm,video/quicktime">
+                                        <small class="text-muted">Formatos aceitos: MP4, WebM, MOV (máx 100MB)</small>
+                                    </div>
+
+                                    <div class="alert alert-warning">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                        <strong>Atenção:</strong> Vídeos grandes podem deixar o site lento. Recomendamos usar vídeos otimizados (1-2 minutos, até 20MB).
+                                    </div>
+                                </div>
+
+                                <div class="info-box">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Dica:</strong> Para melhor resultado, use vídeos curtos (30-60 segundos) e sem áudio importante, pois serão reproduzidos sem som em loop.
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Botão Salvar -->
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary-custom">
+                                    <i class="fas fa-save me-2"></i>Salvar Configurações
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Preview Info -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-eye me-2"></i>Como Funciona
+                    </div>
+                    <div class="card-body">
+                        <h5 class="mb-3">Opções de Hero Section:</h5>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="fas fa-palette fa-3x mb-2" style="color: var(--primary-color);"></i>
+                                    <h6>Gradiente Padrão</h6>
+                                    <p class="small text-muted mb-0">Mantém o estilo atual do site</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="fas fa-image fa-3x mb-2" style="color: var(--primary-color);"></i>
+                                    <h6>Imagem Custom</h6>
+                                    <p class="small text-muted mb-0">Sua foto/arte de capa</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="fab fa-youtube fa-3x mb-2" style="color: #ff0000;"></i>
+                                    <h6>Vídeo YouTube</h6>
+                                    <p class="small text-muted mb-0">Vídeo em loop contínuo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleHeroOptions() {
+            const tipo = document.getElementById('hero_tipo').value;
+            const imagemOption = document.getElementById('imagem-option');
+            const videoOption = document.getElementById('video-option');
+
+            imagemOption.style.display = 'none';
+            videoOption.style.display = 'none';
+
+            if (tipo === 'imagem') {
+                imagemOption.style.display = 'block';
+            } else if (tipo === 'video') {
+                videoOption.style.display = 'block';
+                toggleVideoSource();
+            }
+        }
+
+        function toggleVideoSource() {
+            const videoTipo = document.getElementById('hero_video_tipo').value;
+            const youtubeSource = document.getElementById('youtube-source');
+            const diretoSource = document.getElementById('direto-source');
+            const uploadSource = document.getElementById('upload-source');
+
+            youtubeSource.style.display = 'none';
+            diretoSource.style.display = 'none';
+            uploadSource.style.display = 'none';
+
+            if (videoTipo === 'youtube') {
+                youtubeSource.style.display = 'block';
+            } else if (videoTipo === 'direto') {
+                diretoSource.style.display = 'block';
+            } else if (videoTipo === 'upload') {
+                uploadSource.style.display = 'block';
+            }
+        }
+
+        // Executar ao carregar a página
+        toggleHeroOptions();
+    </script>
+</body>
+</html>
